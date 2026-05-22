@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Privacy Risk Analyzer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    background: #000;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== BACKGROUND ===== */
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: 0;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,102,255,0.15), transparent 70%);
+    top: -150px;
+    left: -150px;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,245,212,0.1), transparent 70%);
+    bottom: -100px;
+    right: -100px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* HEADER */
+.logo {
+    font-family: 'JetBrains Mono';
+    font-size: 12px;
+    margin-bottom: 40px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+/* ===== SECTION ANIMATION (AUTO) ===== */
+.section {
+    margin: 60px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.section:nth-of-type(1){ animation-delay: 0.2s; }
+.section:nth-of-type(2){ animation-delay: 0.4s; }
+.section:nth-of-type(3){ animation-delay: 0.6s; }
+.section:nth-of-type(4){ animation-delay: 0.8s; }
+.section:nth-of-type(5){ animation-delay: 1s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TITLE */
+.title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #00f5d4;
+}
+
+/* TEXT */
+.text {
+    opacity: 0.8;
+    line-height: 1.7;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* TAG */
+.tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 5px;
+    background: rgba(255,0,47,0.1);
+    border: 1px solid #ff002f;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* LINE */
+.line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f5d4, transparent);
+    margin: 40px 0;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<canvas id="bg-canvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="container">
+
+<div class="logo" onclick="location.href='index.html'">
+data leak visualizer
+</div>
+
+<!-- CONTENT -->
+
+<div class="section">
+    <div class="title">🧠 What is this system?</div>
+    <div class="text">
+        This tool analyzes how websites interact with your data behind the scenes.
+        It reveals hidden trackers, detects sensitive information leaks, and gives a privacy risk score.
+    </div>
+</div>
+
+<div class="line"></div>
+
+<div class="section">
+    <div class="title">🌐 What are Network Requests?</div>
+    <div class="text">
+        Every time you open a website, your browser sends multiple requests to servers.
+        These include images, scripts, APIs, and data transmissions.
+    </div>
+
+    <div class="card">
+        Example:
+        <pre>[POST] api.example.com
+Data: email=user@gmail.com</pre>
+    </div>
+</div>
+
+
+<div class="line"></div>
+
+<div class="section">
+    <div class="title">🕵️ What are Trackers?</div>
+    <div class="text">
+        Trackers are third-party services that monitor your behavior across websites.
+        They collect browsing habits, clicks, and sometimes personal data.
+ </div>
+
+    <div class="card">
+        <span class="tag">google-analytics</span>
+        <span class="tag">facebook tracker</span>
+        <span class="tag">doubleclick ads</span>
+    </div>
+</div>
+
+<div class="line"></div>
+
+<!-- SENSITIVE DATA -->
+<div class="section">
+    <div class="title">🔐 What is Sensitive Data?</div>
+    <div class="text">
+        Sensitive data includes personal or private information that should not be exposed.
+    </div>
+
+    <div class="card">
+        <span class="tag">Email</span>
+        <span class="tag">Phone</span>
+        <span class="tag">Password</span>
+        <span class="tag">Token</span>
+    </div>
+</div>
+
+<div class="line"></div>
+
+<!-- DECODE -->
+<div class="section">
+    <div class="title">🔓 What is Decoded Data?</div>
+    <div class="text">
+        Some websites encode data (Base64) before sending.
+        Our system decodes it to reveal hidden information.
+    </div>
+
+    <div class="card">
+        Encoded → dXNlckBleGFtcGxlLmNvbQ==  
+        <br><br>
+        Decoded → user@example.com
+    </div>
+</div>
+
+<div class="line"></div>
+
+<!-- RISK -->
+<div class="section">
+    <div class="title">📊 Privacy Risk Score</div>
+    <div class="text">
+        We calculate risk based on:
+    </div>
+
+    <div class="card">
+        • Number of trackers<br>
+        • Presence of sensitive data<br>
+        • Type of requests<br>
+    </div>
+</div>
+
+<div class="line"></div>
+
+<!-- FINAL -->
+<div class="section">
+    <div class="title">🚀 Why this matters?</div>
+    <div class="text">
+        Most users never see what happens behind websites.
+        This tool makes invisible data flows visible — helping users stay aware and safe.
+    </div>
+</div>
+
+
+<!-- PARTICLES -->
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let W, H, particles = [];
+
+function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+resize();
+
+window.addEventListener('resize', () => {
+    resize();
+    initParticles();
+});
+
+function Particle(){
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.size = Math.random() * 1.5 + 0.5;
+}
+
+function initParticles(){
+    particles = [];
+    for(let i=0;i<80;i++){
+        particles.push(new Particle());
+    }
+}
+initParticles();
+
+function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    particles.forEach(p=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+
+        if(p.x<0||p.x>W)p.vx*=-1;
+        if(p.y<0||p.y>H)p.vy*=-1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle="rgba(0,245,212,0.6)";
+        ctx.fill();
+    });
+
+    for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+            let dx=particles[i].x-particles[j].x;
+            let dy=particles[i].y-particles[j].y;
+            let dist=Math.sqrt(dx*dx+dy*dy);
+
+            if(dist<100){
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x,particles[i].y);
+                ctx.lineTo(particles[j].x,particles[j].y);
+                ctx.strokeStyle="rgba(0,245,212,0.08)";
+                ctx.stroke();
+            }
+        }
+    }
+
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
